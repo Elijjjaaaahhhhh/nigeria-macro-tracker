@@ -1,6 +1,5 @@
 date,value,indicator
-2016-10-31,45.81,Brent Crude Price (USD/barrel)
-2016-11-07,45.58,Brent Crude Price (USD/barrel)
+2016-11-07,45.04,Brent Crude Price (USD/barrel)
 2016-11-14,45.6,Brent Crude Price (USD/barrel)
 2016-11-21,48.49,Brent Crude Price (USD/barrel)
 2016-11-28,50.21,Brent Crude Price (USD/barrel)
@@ -521,6 +520,7 @@ date,value,indicator
 2026-10-12,106.17,Brent Crude Price (USD/barrel)
 2026-10-19,111.68,Brent Crude Price (USD/barrel)
 2026-10-26,115.46,Brent Crude Price (USD/barrel)
+2026-11-02,102.89,Brent Crude Price (USD/barrel)
 2006-01-08,36.07,External Reserves (USD Billion)
 2006-01-15,41.09,External Reserves (USD Billion)
 2006-02-05,32.95,External Reserves (USD Billion)
@@ -1107,15 +1107,16 @@ date,value,indicator
 2026-01-11,51.73,External Reserves (USD Billion)
 2026-02-01,45.57,External Reserves (USD Billion)
 2026-02-08,49.39,External Reserves (USD Billion)
-2026-02-15,54.47,External Reserves (USD Billion)
+2026-02-15,54.7,External Reserves (USD Billion)
 2026-03-08,50.0,External Reserves (USD Billion)
-2026-03-15,54.08,External Reserves (USD Billion)
+2026-03-15,54.62,External Reserves (USD Billion)
 2026-04-05,48.35,External Reserves (USD Billion)
-2026-04-12,52.04,External Reserves (USD Billion)
+2026-04-12,52.81,External Reserves (USD Billion)
 2026-05-03,47.48,External Reserves (USD Billion)
 2026-05-10,51.36,External Reserves (USD Billion)
+2026-05-17,55.13,External Reserves (USD Billion)
 2026-06-07,48.5,External Reserves (USD Billion)
-2026-06-14,53.51,External Reserves (USD Billion)
+2026-06-14,54.03,External Reserves (USD Billion)
 2026-07-05,47.64,External Reserves (USD Billion)
 2026-07-12,53.24,External Reserves (USD Billion)
 2026-08-02,45.67,External Reserves (USD Billion)
@@ -1125,6 +1126,7 @@ date,value,indicator
 2026-09-13,53.72,External Reserves (USD Billion)
 2026-10-04,48.78,External Reserves (USD Billion)
 2026-10-11,52.19,External Reserves (USD Billion)
+2026-11-08,49.77,External Reserves (USD Billion)
 1996,4.1959,GDP Growth Rate (%)
 1997,2.9371,GDP Growth Rate (%)
 1998,2.5813,GDP Growth Rate (%)
@@ -2977,6 +2979,7 @@ date,value,indicator
 2026-10-18,1331.806,NGN/USD Exchange Rate
 2026-10-25,1341.1742,NGN/USD Exchange Rate
 2026-11-01,1351.734,NGN/USD Exchange Rate
+2026-11-08,1347.1425,NGN/USD Exchange Rate
 1996,296587337.2978,Remittance Inflows (USD)
 1997,585738409.7654,Remittance Inflows (USD)
 1998,448546824.8082,Remittance Inflows (USD)
