@@ -8,8 +8,10 @@ Stress Index (0-100).
 [View on Microsoft Fabric](https://app.powerbi.com/links/6r1cIiVavp?ctid=72ca12ad-1c5b-400e-a56e-de2f46920121&pbi_source=linkShare)
 
 ## Current Reading
-- Stress Score: 51.73 — AMBER
-- Last Updated: March 2026
+The latest score is always the last row of
+[`data/processed/stress_index.csv`](data/processed/stress_index.csv),
+refreshed every Monday by GitHub Actions.
+(December 2026: 49.47, AMBER. Range since 2016: 29.55 in Oct 2018 to 79.40 in Nov 2024.)
 
 ## Indicators Tracked
 1. NGN/USD Exchange Rate (CBN)
