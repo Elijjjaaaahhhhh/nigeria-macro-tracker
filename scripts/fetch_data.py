@@ -21,6 +21,9 @@ from datetime import datetime, timedelta
 # os: lets us work with file paths and folders
 import os
 
+# glob: finds the dated backup files
+import glob
+
 # time: lets us pause between API calls (prevents rate limiting)
 import time
 
@@ -38,6 +41,9 @@ PROCESSED_DIR = os.path.join(ROOT_DIR, "data", "processed")
 # Today's date — used for timestamping files
 TODAY = datetime.today().strftime('%Y-%m-%d')
 
+# How many times to try the World Bank before using saved figures
+WORLD_BANK_ATTEMPTS = 3
+
 print(f"Pipeline started: {TODAY}")
 print(f"Raw data folder: {RAW_DIR}")
 print(f"Processed data folder: {PROCESSED_DIR}")
@@ -50,6 +56,25 @@ print(f"Processed data folder: {PROCESSED_DIR}")
 # OUT: pandas DataFrame with columns [date, value, indicator]
 #      OR None if the request fails
 # ============================================================
+
+def load_last_saved(indicator_name):
+    """
+    Returns the most recently saved rows for an indicator, or None.
+    A failed run overwrites macro_indicators.csv without the indicator,
+    so the dated raw backups are checked too, newest first.
+    """
+    backups = sorted(glob.glob(os.path.join(RAW_DIR, "macro_indicators_raw_*.csv")), reverse=True)
+    for path in [os.path.join(PROCESSED_DIR, "macro_indicators.csv")] + backups:
+        if not os.path.exists(path):
+            continue
+        saved = pd.read_csv(path)
+        rows = saved[saved['indicator'] == indicator_name]
+        if not rows.empty:
+            print(f"  FALLBACK: using {len(rows)} saved {indicator_name} rows from {os.path.basename(path)}")
+            return rows.reset_index(drop=True)
+    print(f"  ERROR: no saved data for {indicator_name}")
+    return None
+
 
 def fetch_worldbank(indicator_code, indicator_name):
     """
@@ -70,32 +95,30 @@ def fetch_worldbank(indicator_code, indicator_name):
     )
     
     # --- STEP 1: Make the API call ---
-    try:
-        # requests.get() sends a GET request to the URL
-        # timeout=10 means: if no response in 10 seconds, stop trying
-        response = requests.get(url, timeout=10)
+    # The World Bank API times out now and then, so try three times
+    records = None
+    for attempt in range(1, WORLD_BANK_ATTEMPTS + 1):
+        try:
+            response = requests.get(url, timeout=30)
+            response.raise_for_status()
+            
+            # --- STEP 2: Parse the JSON response ---
+            # A good reply is a list: [0] = page info, [1] = the data records
+            # An error reply has no [1], even though its status is 200
+            records = response.json()[1]
+            if records:
+                break
+            print(f"  WARNING: No records returned for {indicator_name}")
+            
+        except (requests.exceptions.RequestException, ValueError, LookupError) as e:
+            print(f"  Attempt {attempt} failed for {indicator_name}: {e}")
         
-        # status_code 200 means success
-        # anything else (404, 500 etc) means something went wrong
-        response.raise_for_status()
-        
-    except requests.exceptions.RequestException as e:
-        # If anything goes wrong with the network call, print the error
-        # and return None so the rest of the pipeline keeps running
-        print(f"  ERROR fetching {indicator_name}: {e}")
-        return None
+        if attempt < WORLD_BANK_ATTEMPTS:
+            time.sleep(5 * attempt)
     
-    # --- STEP 2: Parse the JSON response ---
-    # The World Bank returns a list with 2 items:
-    # [0] = metadata (page info)
-    # [1] = the actual data records
-    data = response.json()
-    records = data[1]
-    
-    # --- STEP 3: Check we actually got data ---
+    # --- STEP 3: Fall back to the last saved figures ---
     if not records:
-        print(f"  WARNING: No records returned for {indicator_name}")
-        return None
+        return load_last_saved(indicator_name)
     
     # --- STEP 4: Build a clean DataFrame ---
     rows = []
