@@ -348,7 +348,7 @@ def fetch_cbn_fx():
 #
 # Source: CBN hidden API endpoint
 # Value: Gross reserves converted from raw USD to USD billions
-# Date format: MM/DD/YYYY (different from FX endpoint)
+# Date format: DD/MM/YYYY (different from FX endpoint)
 # ============================================================
 
 def fetch_cbn_reserves():
@@ -387,11 +387,11 @@ def fetch_cbn_reserves():
         df = pd.DataFrame(all_records)
         
         # --- STEP 4: Convert date ---
-        # IMPORTANT: CBN reserves uses MM/DD/YYYY format
+        # IMPORTANT: CBN reserves uses DD/MM/YYYY format
         # We must tell pandas this explicitly using format parameter
         df['moveDate'] = pd.to_datetime(
             df['moveDate'],
-            format='%m/%d/%Y',   # MM/DD/YYYY
+            format='%d/%m/%Y',   # DD/MM/YYYY
             errors='coerce'       # invalid dates become NaT
         )
         
