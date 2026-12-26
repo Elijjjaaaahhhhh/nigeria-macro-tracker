@@ -13,7 +13,7 @@ Nigeria Macro Tracker pulls Nigerian macroeconomic indicators from the Central B
 | Automation | 40 unattended weekly refreshes since March 2026 (GitHub Actions, every Monday 06:00 UTC) |
 | Coverage | 7 indicators from 3 sources, about 3,000 observations, some series back to 1996 |
 | Index | 6 weighted indicators combined into one 0-100 score with GREEN, AMBER and RED bands |
-| Latest reading | **49.47, AMBER** (December 2026), down from a peak of 79.40 (RED) in November 2024; low of 29.55 in October 2018 |
+| Latest reading | **49.68, AMBER** (December 2026), down from a peak of 79.40 (RED) in November 2024; low of 29.55 in October 2018 |
 | Delivery | Power BI dashboard published through Microsoft Fabric ([live link](https://app.powerbi.com/links/6r1cIiVavp?ctid=72ca12ad-1c5b-400e-a56e-de2f46920121&pbi_source=linkShare)) |
 
 The latest score is always the last row of [`data/processed/stress_index.csv`](data/processed/stress_index.csv), refreshed every Monday; the chart above is a December 2026 snapshot. The index is a monitoring tool built with fixed, documented rules, not an official or forecasting measure.

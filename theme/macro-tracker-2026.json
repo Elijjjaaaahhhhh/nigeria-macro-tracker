@@ -1,0 +1,97 @@
+{
+  "name": "Macro Tracker 2026",
+  "dataColors": [
+    "#121212",
+    "#FF3B1F",
+    "#8A8780",
+    "#BDB9B0",
+    "#555555",
+    "#C4614F",
+    "#E5A092",
+    "#DAD6CD"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#121212",
+  "tableAccent": "#FF3B1F",
+  "good": "#8A8780",
+  "neutral": "#C4614F",
+  "bad": "#FF3B1F",
+  "minimum": "#8A8780",
+  "center": "#C4614F",
+  "maximum": "#FF3B1F",
+  "textClasses": {
+    "title": {
+      "fontFace": "Georgia",
+      "fontSize": 12,
+      "color": "#121212"
+    },
+    "header": {
+      "fontFace": "Georgia",
+      "fontSize": 12,
+      "color": "#121212"
+    },
+    "callout": {
+      "fontFace": "Georgia",
+      "color": "#121212"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#555555"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "fontFamily": "Georgia",
+            "fontColor": {
+              "solid": {
+                "color": "#121212"
+              }
+            },
+            "alignment": "left"
+          }
+        ],
+        "valueAxis": [
+          {
+            "titleFontFamily": "Segoe UI",
+            "gridlineColor": {
+              "solid": {
+                "color": "#E8E5DD"
+              }
+            },
+            "gridlineStyle": "solid",
+            "gridlineThickness": 1
+          }
+        ],
+        "categoryAxis": [
+          {
+            "titleFontFamily": "Segoe UI",
+            "gridlineColor": {
+              "solid": {
+                "color": "#E8E5DD"
+              }
+            },
+            "gridlineStyle": "solid",
+            "gridlineThickness": 1
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F3F1EC"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}
